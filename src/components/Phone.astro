@@ -1,0 +1,16 @@
+---
+// Phone link: tel: in +380… format, a visible label, the number drawn by CSS from data-v (::after).
+import Icon from "./Icon.astro";
+import { phones, type PhoneKey } from "../data/clinic";
+interface Props { phone: PhoneKey; label?: string; variant?: "primary" | "ghost" | "text" | "round" | "on-dark"; rec?: string; class?: string; }
+const { phone, label, variant = "text", rec, class: cls } = Astro.props;
+const p = phones[phone];
+const text = label ?? p.label;
+---
+<a class:list={["phone", `phone--${variant}`, cls]} href={`tel:${p.tel}`} data-rec={rec}>
+  <Icon name="phone" />
+  {variant === "round"
+    ? <span class="visually-hidden">{text}</span>
+    : <span class="phone__label">{text}</span>}
+  <span class="phone__num" data-v={p.display}></span>
+</a>

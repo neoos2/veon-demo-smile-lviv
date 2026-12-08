@@ -1,0 +1,295 @@
+---
+// Homepage of «Усмішка» — design/concept.md «Одна лінія на все життя»: hero → stages → diagnostics → team → care → contacts.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Phone from "../components/Phone.astro";
+import Icon from "../components/Icon.astro";
+import Portrait from "../components/Portrait.astro";
+import { stages, doctors, doc, prices, insurers, history, hours, socials, address, mapUrl } from "../data/clinic";
+
+const soon = "Розділ у розробці";
+const title = "Родинна стоматологія у Львові з 1989 року — «Усмішка»";
+const description = "Лікуємо всю родину: дитяча стоматологія, ортодонтія, імплантація і протезування з власною лабораторією, КТ Planmeca. Виговського, 20Б. Запис: 0 800 211 529";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: "Медичний центр «Усмішка»",
+  description: "Родинна стоматологія у Львові з 1989 року",
+  foundingDate: "1989",
+  telephone: ["+380800211529", "+380322927676"],
+  address: { "@type": "PostalAddress", streetAddress: "вул. Виговського, 20Б", addressLocality: "Львів", addressCountry: "UA" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "20:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+  ],
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-007">
+  <script slot="head" type="application/ld+json" data-rec="SE-R002" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <!-- 1. HERO -->
+  <Section id="hero" class="hero" rec="R-001" label="Перший екран">
+    <div class="hero__text">
+      <h1 class="hero__title" data-rec="SE-R001">Родинна стоматологія у Львові — від найменшого до найстаршого</h1>
+      <p class="hero__lead">З 1989 року лікуємо зуби всієї родини в одному будинку на вул. Виговського, 20Б: дітей, підлітків, майбутніх мам, дорослих і людей старшого віку.</p>
+      <div class="hero__cta">
+        <Phone phone="free" variant="primary" label="Записатися:" class="hero__call" rec="R-001, SE-R005" />
+        <span class="phone-sep" aria-hidden="true"></span>
+        <Phone phone="desk" variant="text" class="hero__desk" />
+      </div>
+      <dl class="hours hours--inline" aria-label="Графік роботи">
+        {hours.map((h) => <div class="hours__row"><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+      </dl>
+    </div>
+
+    <figure class="hero__photo" data-rec="R-006">
+      <picture>
+        <source media="(max-width: 767px)" srcset="img/hero-house-strip-400.webp 400w, img/hero-house-strip-667.webp 667w" sizes="100vw" width="667" height="500" />
+        <img src="img/hero-house-667.webp" srcset="img/hero-house-480.webp 480w, img/hero-house-667.webp 667w" sizes="(min-width: 768px) 36vw, 100vw" width="667" height="1000" fetchpriority="high" decoding="async" alt="Будинок клініки «Усмішка» на вул. Виговського, 20Б" />
+      </picture>
+      <figcaption class="hero__caption"><Icon name="map" /> вул. Виговського, 20Б</figcaption>
+    </figure>
+
+    <nav class="lifeline" aria-labelledby="lifeline-title" data-rec="R-002">
+      <p class="lifeline__title" id="lifeline-title">Кого записуємо?</p>
+      <div class="lifeline__track" data-reveal>
+        <svg class="lifeline__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 102 H 780 C 880 102 950 80 1000 4" />
+        </svg>
+        <ol class="lifeline__list">
+          {stages.map((s, i) => (
+            <li class="lifeline__item" style={`--i:${i}`}>
+              <a class="lifeline__link" href={`#${s.id}`} data-station={s.id}>
+                <span class="lifeline__dot" aria-hidden="true"></span>
+                <span class="lifeline__name">{s.name}</span>
+                <span class="lifeline__who">{s.who}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </nav>
+  </Section>
+
+  <!-- 2. STAGES -->
+  <Section id="stages" class="stages" rec="R-002" label="Послуги за етапами життя">
+    <div class="container">
+      <header class="section-head stages__head">
+        <h2>Від перших зубів до імплантів</h2>
+        <p class="section-head__lead">Шукайте не назву спеціальності, а того, кого записуєте. На кожному етапі — послуги, лікарі, які їх ведуть, і номер для запису.</p>
+      </header>
+
+      <div class="stages__list">
+        {stages.map((s, i) => (
+          <article class:list={["stage", `stage--${s.id.replace("stage-", "")}`]} id={s.id} data-stage aria-labelledby={`${s.id}-h`}>
+            <div class="stage__rail" aria-hidden="true">
+              <span class="stage__dot"></span>
+              <span class="stage__who">{s.who}</span>
+            </div>
+            <div class="stage__body">
+              <h3 class="stage__name" id={`${s.id}-h`}>{s.name}</h3>
+              <p class="stage__lead">{s.lead}</p>
+              <ul class="svc" aria-label={`Послуги: ${s.name}`}>
+                {s.services.map((name) => (
+                  <li><FutureLink note={soon} class="svc__link">{name}<Icon name="arrow" /></FutureLink></li>
+                ))}
+              </ul>
+              <Phone phone="free" variant="primary" label={`${s.cta}:`} class="stage__call" />
+            </div>
+            {s.id === "stage-kids" && (
+              <figure class="stage__media stage__photo" data-reveal>
+                <div class="clip-frame">
+                  <img src="img/kids-room-800.webp" srcset="img/kids-room-480.webp 480w, img/kids-room-800.webp 800w" sizes="(min-width: 1024px) 40vw, 100vw" width="800" height="600" loading="lazy" decoding="async" alt="Дитячий стоматологічний кабінет клініки «Усмішка»" />
+                </div>
+                <figcaption>Дитячий кабінет</figcaption>
+              </figure>
+            )}
+            {s.doctors.length > 0 && (
+              <div class:list={["stage__media", "stage__team", `stage__team--${s.doctors.length}`]} data-reveal>
+                {s.doctors.map((id, k) => <Portrait doctor={doc(id)} i={k} size="md" />)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. DIAGNOSTICS -->
+  <Section id="diagnostics" class="diagnostics" rec="R-004" label="Діагностика і ціни">
+    <div class="container diagnostics__grid">
+      <div class="diagnostics__intro">
+        <h2>Перший візит починається з діагностики</h2>
+        <p>Незалежно від того, з чим ви прийшли, спершу робимо знімок 2D або 3D на комп’ютерному томографі Planmeca ProMax 3D Mid (Фінляндія). Лікар дивиться не на один зуб, а на всю щелепу, і пояснює, що бачить на знімку.</p>
+        <figure class="diagnostics__photo" data-reveal>
+          <div class="clip-frame">
+            <img src="img/ct-planmeca-600.webp" width="600" height="400" loading="lazy" decoding="async" alt="Сенсорна панель комп’ютерного томографа Planmeca у клініці" />
+          </div>
+          <figcaption>Комп’ютерний томограф Planmeca ProMax 3D Mid</figcaption>
+        </figure>
+      </div>
+      <div class="diagnostics__prices">
+        <h3 class="diagnostics__h3">Ціни на консультацію та знімки</h3>
+        <dl class="prices">
+          {prices.map((p) => (
+            <div class="prices__row"><dt>{p.name}</dt><dd>{p.price}</dd></div>
+          ))}
+        </dl>
+        <p class="diagnostics__note">Вартість лікування лікар назве після огляду та знімка.</p>
+        <div class="diagnostics__actions">
+          <Phone phone="free" variant="on-dark" label="Записатися на консультацію:" class="diagnostics__call" />
+          <FutureLink note={soon} class="text-link text-link--on-dark">Усі ціни</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. TEAM -->
+  <Section id="team" class="team" rec="R-003" label="Лікарі та історія клініки">
+    <div class="container">
+      <header class="section-head team__head">
+        <h2>Лікарі «Усмішки»</h2>
+        <p class="section-head__lead">«Родинна» — не слоган. Клініку заснувала родина Дерейко, і сьогодні її веде друге покоління.</p>
+      </header>
+      <ol class="history" data-reveal aria-label="Історія клініки">
+        {history.map((h, i) => (
+          <li class="history__item" style={`--i:${i}`}>
+            <span class="history__year">{h.year}</span>
+            <span class="history__dot" aria-hidden="true"></span>
+            <p class="history__text">{h.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="team__grid" data-reveal>
+        {doctors.map((d, i) => <Portrait doctor={d} i={i} size="sm" heading="h3" />)}
+      </div>
+      <p class="team__more"><FutureLink note={soon} class="text-link">Профілі лікарів і весь персонал клініки</FutureLink></p>
+    </div>
+  </Section>
+
+  <!-- 5. CARE -->
+  <Section id="care" class="care" rec="R-008" label="ДМС, сертифікати, програма «Зуб за Зуб», безпека">
+    <div class="container">
+      <header class="section-head">
+        <h2>Як ще можна лікуватися</h2>
+      </header>
+      <div class="care__grid">
+        <article class="care__item care__item--dms" aria-labelledby="care-dms">
+          <h3 id="care-dms">За полісом ДМС</h3>
+          <p>Надаємо повний комплекс стоматологічної допомоги застрахованим за програмами добровільного медичного страхування. Працюємо з 12 страховими компаніями.</p>
+          <details class="insurers">
+            <summary><span>Список страхових компаній</span><Icon name="plus" /></summary>
+            <div class="insurers__body">
+              <ol>
+                {insurers.map((x) => <li>{x}</li>)}
+              </ol>
+              <p class="insurers__hint">Перед візитом уточніть у реєстратурі, чи діє ваш поліс.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="care__item care__item--gift" aria-labelledby="care-gift">
+          <h3 id="care-gift">Подарунковий сертифікат</h3>
+          <p>Сертифікат на стоматологічні послуги — подарунок, яким рідні скористаються в зручний для них час. Як оформити — підкажуть у реєстратурі.</p>
+          <Phone phone="desk" variant="text" />
+        </article>
+
+        <article class="care__item care__item--zz" aria-labelledby="care-zz">
+          <figure class="care__poster">
+            <img src="img/zub-za-zub-440.webp" width="440" height="440" loading="lazy" decoding="async" alt="Плакат програми «Зуб за Зуб»: «Даруємо усмішку нашим бійцям»" />
+          </figure>
+          <div>
+            <h3 id="care-zz">Програма «Зуб за Зуб»</h3>
+            <p>Безкоштовна стоматологічна реабілітація військових — разом з благодійною організацією «Зуб за Зуб» і меценатом Bredent medical. Запишіться на первинну консультацію до головного лікаря і попередьте, що ви за програмою.</p>
+            <div class="care__links">
+              <Phone phone="desk" variant="text" />
+              <FutureLink note={soon} class="text-link">Умови програми</FutureLink>
+            </div>
+          </div>
+        </article>
+
+        <article class="care__item care__item--safe" aria-labelledby="care-safe">
+          <h3 id="care-safe">Безпека і стерилізація</h3>
+          <p>Інструменти дезінфікуємо і стерилізуємо в окремому приміщенні — «Стерилізаційній», в автоклаві класу А. Поверхні в кабінеті обробляємо перед кожним пацієнтом.</p>
+          <FutureLink note={soon} class="text-link">Безпека в клініці</FutureLink>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. CONTACTS -->
+  <Section id="contacts" class="contacts" rec="R-001" label="Контакти">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2>Як нас знайти</h2>
+        <p class="contacts__address"><span class="contacts__label">Адреса:</span> {address}</p>
+        <a class="text-link text-link--on-dark contacts__map" href={mapUrl} target="_blank" rel="noopener"><Icon name="map" /> Відкрити на карті</a>
+        <dl class="hours hours--block" aria-label="Графік роботи">
+          {hours.map((h) => <div class="hours__row"><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+        </dl>
+        <div class="contacts__phones">
+          <Phone phone="free" variant="on-dark" />
+          <span class="contacts__sep" aria-hidden="true"></span>
+          <Phone phone="desk" variant="on-dark" />
+        </div>
+        <ul class="socials" aria-label="Ми в соцмережах">
+          {socials.map((s) => (
+            <li><a class="socials__link" href={s.url} target="_blank" rel="noopener"><Icon name={s.icon} /><span>{s.name}</span></a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="callback" role="group" aria-labelledby="cb-title">
+        <h3 id="cb-title">Передзвоніть мені</h3>
+        <div class="field">
+          <label for="cb-name">Ім’я</label>
+          <input id="cb-name" name="name" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="cb-phone">Телефон</label>
+          <input id="cb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+        </div>
+        <button class="callback__send" type="button" aria-disabled="true" aria-describedby="cb-note">Надіслати</button>
+        <p class="callback__note" id="cb-note">Онлайн-заявка з’явиться в повній версії сайту. Зараз запис — за телефоном:</p>
+        <Phone phone="free" variant="on-dark" class="callback__call" />
+      </div>
+
+      <figure class="contacts__photo" data-reveal>
+        <div class="clip-frame">
+          <img src="img/hall-667.webp" srcset="img/hall-480.webp 480w, img/hall-667.webp 667w" sizes="(min-width: 1024px) 26vw, 90vw" width="667" height="834" loading="lazy" decoding="async" alt="Вхід і хол клініки «Усмішка»" />
+        </div>
+        <figcaption>Вхід і реєстратура</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#hero"><img src="logo-full.webp" width="360" height="198" loading="lazy" decoding="async" alt="Усмішка — родинна стоматологія: турбота, здоров’я, краса" /></a>
+        <p class="site-footer__license">Ліцензія МОЗ України на медичну практику серії АГ № 599839</p>
+      </div>
+      <ul class="site-footer__links" aria-label="Документи та розділи">
+        <li><FutureLink note={soon} class="text-link text-link--on-dark">Публічний договір</FutureLink></li>
+        <li><FutureLink note={soon} class="text-link text-link--on-dark">Ліцензії</FutureLink></li>
+        <li><FutureLink note={soon} class="text-link text-link--on-dark">Новини</FutureLink></li>
+        <li><FutureLink note={soon} class="text-link text-link--on-dark">Галерея</FutureLink></li>
+      </ul>
+      <div class="site-footer__contact">
+        <Phone phone="free" variant="text" class="phone--light" />
+        <Phone phone="desk" variant="text" class="phone--light" />
+        <ul class="socials socials--compact" aria-label="Соцмережі">
+          {socials.map((s) => (
+            <li><a class="socials__link" href={s.url} target="_blank" rel="noopener" aria-label={s.name}><Icon name={s.icon} /></a></li>
+          ))}
+        </ul>
+      </div>
+      <p class="site-footer__copy">© 1989–2026 Медичний центр «Усмішка»</p>
+    </div>
+  </footer>
+</Base>

@@ -1,0 +1,65 @@
+/* Hallmark · shape: lifeline · genre: editorial · theme: custom · job: book · idea: "Одна лінія на все життя: послуги стоять на етапах життя родини поруч зі справжніми лікарями" · vibe: "тепла родинна точність, індиго і лист"
+ * paper: #F6F5FB · accent: #34307E · display: Gabriela · body: Andika · hero: великий H1, телефон, фасад будинку клініки в колонці і лінія з п'ятьма етапами · nav: 5 якорів + телефон · footer: темний, ліцензія і документи · imagery: client photos · signature: лінія з логотипа, що веде від дверей клініки через усі віки
+ * axes: light/roman-serif/chromatic-indigo · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (old 2016 portraits on mixed backgrounds), unified by one 4:5 crop and the same desaturation */
+/* Tokens from design/concept.md («Палитра», «Типографика», «Сетка и композиция»). The only token system of the site. */
+:root {
+  /* colour */
+  --color-bg: #F6F5FB;
+  --color-surface: #FDFCFF;
+  --color-text: #1E1B45;
+  --color-muted: #55527A;
+  --color-primary: #34307E;
+  --color-primary-hover: #262262;
+  --color-on-primary: #FDFCFF;
+  --color-accent: #3D7F1E;          /* leaf of the logo: stations, active stage, focus ring on light */
+  --color-accent-on-dark: #6CBB3C;  /* leaf on indigo and on the dark finale */
+  --color-line: #D9D7E8;
+  --color-accent-ink: #FDFCFF;      /* text on a leaf-filled surface */
+
+  /* type */
+  --font-display: "Gabriela", "Gabriela Fallback", Georgia, serif;
+  --font-body: "Andika", "Andika Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-lead: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --lh-h1: 1.04;
+  --lh-h2: 1.1;
+  --lh-h3: 1.2;
+  --measure: 68ch;
+
+  /* space: 8/16/24/32/48/72/112 */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 72px;
+  --s-7: 112px;
+  --section-y: var(--s-6);
+  --gutter: 24px;
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1280px;
+
+  /* shape */
+  --radius: 12px;
+  --radius-pill: 999px;
+  --line-w: 3px;
+  --dot: 14px;
+  --tap: 48px;
+  --tap-lg: 56px;
+  --header-h: 72px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-line: 900ms;
+}
+
+@media (min-width: 1024px) {
+  :root { --section-y: var(--s-7); --header-h: 88px; }
+}

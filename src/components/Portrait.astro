@@ -1,0 +1,17 @@
+---
+// Doctor portrait 4:5 with name and role (photos: design/build/team, prepared by scripts/images.mjs).
+import type { Doctor } from "../data/clinic";
+interface Props { doctor: Doctor; i?: number; size?: "sm" | "md"; heading?: "h3" | "h4" | "p"; }
+const { doctor, i = 0, size = "md", heading = "p" } = Astro.props;
+const H = heading;
+const sizes = size === "sm" ? "(min-width: 1200px) 150px, (min-width: 640px) 22vw, 44vw" : "(min-width: 1024px) 220px, 44vw";
+---
+<figure class:list={["portrait", `portrait--${size}`]} style={`--i:${i}`}>
+  <div class="portrait__frame">
+    <img src={`img/${doctor.photo}-400.webp`} srcset={`img/${doctor.photo}-240.webp 240w, img/${doctor.photo}-400.webp 400w`} sizes={sizes} width="400" height="500" loading="lazy" decoding="async" alt={`${doctor.name}, ${doctor.role}`} />
+  </div>
+  <figcaption>
+    <H class="portrait__name">{doctor.name}</H>
+    <span class="portrait__role">{doctor.role}</span>
+  </figcaption>
+</figure>

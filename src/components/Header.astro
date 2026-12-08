@@ -1,0 +1,37 @@
+---
+// Sticky header: logo → #hero, five anchors, phone button. Phone: logo + round phone + menu (full-screen list on indigo).
+import Phone from "./Phone.astro";
+import Icon from "./Icon.astro";
+const nav = [
+  { href: "#stages", label: "Послуги" },
+  { href: "#diagnostics", label: "Діагностика і ціни" },
+  { href: "#team", label: "Лікарі" },
+  { href: "#care", label: "ДМС і сертифікати" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header data-rec="R-005">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="#hero">
+      <img src="logo.webp" width="342" height="112" alt="Усмішка — родинна стоматологія, з 1989 року" />
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Розділи головної">
+      <ul class="site-nav__list">
+        {nav.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <div class="site-nav__phones">
+        <Phone phone="free" variant="on-dark" />
+        <Phone phone="desk" variant="on-dark" />
+      </div>
+    </nav>
+    <div class="site-header__actions">
+      <Phone phone="free" variant="primary" label="Записатися:" class="site-header__call" rec="R-001" />
+      <Phone phone="free" variant="round" label="Подзвонити на безкоштовну лінію" class="site-header__round" />
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+        <span class="menu-btn__open"><Icon name="menu" /></span>
+        <span class="menu-btn__close"><Icon name="close" /></span>
+        <span class="visually-hidden" data-menu-label>Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
